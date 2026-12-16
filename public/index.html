@@ -57,8 +57,9 @@
 
 <body>
     <h2>Simple Notes App</h2>
+    <h2>itni kushi aaj thk nhi hua </h2>
     <div class='input-group'><input type='text' id='noteInput' placeholder='Yahan apna note likho...'><button
-            onclick='addNote()'>Save Karein</button></div>
+            onclick='addNote()'>Save Karein babua </button></div>
     <div id='notesList'></div>
     <script>async function loadNotes() {const res = await fetch('/api/notes'); const notes = await res.json(); const list = document.getElementById('notesList'); list.innerHTML = ''; notes.forEach(note => {const card = document.createElement('div'); card.className = 'note-card'; const span = document.createElement('span'); span.textContent = note.text; const btn = document.createElement('button'); btn.textContent = 'Delete'; btn.className = 'delete-btn'; btn.onclick = () => deleteNote(note.id); card.appendChild(span); card.appendChild(btn); list.appendChild(card);});} async function addNote() {const input = document.getElementById('noteInput'); if (!input.value.trim()) return alert('Kuch to likho!'); await fetch('/api/notes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: input.value})}); input.value = ''; loadNotes();} async function deleteNote(id) {await fetch('/api/notes/' + id, {method: 'DELETE'}); loadNotes();} loadNotes();</script>
 </body>
